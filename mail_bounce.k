@@ -1,6 +1,6 @@
 namespace mail_bounce;
 import std;
-import .internal.core;
+import .internal.mail_bounce_core;
 
 // Category: 0=delivered(2.x.x), 1=soft_bounce(4.x.x), 2=hard_bounce(5.x.x)
 struct BounceClass {
@@ -19,7 +19,7 @@ fn bounce_diagnostic(rc: i64) -> const u8[:] {
 
 fn classify_bounce(status_code: const u8[:]) -> BounceClass {
     var cls: i64 = 0; var subj: i64 = 0; var det: i64 = 0;
-    if !core::parse_dsn(status_code, cls, subj, det) {
+    if !mail_bounce_core::parse_dsn(status_code, cls, subj, det) {
         return BounceClass { ok: false, rc: 1, .. };
     }
     if cls == 2 {

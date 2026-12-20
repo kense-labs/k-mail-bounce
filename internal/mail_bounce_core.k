@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_bounce_core;
 import std;
 
 fn parse_u(s: const u8[:]) -> i64 {
