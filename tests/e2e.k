@@ -19,5 +19,10 @@ fn main() {
     // 03: policy rejection 5.7.1 is hard bounce without address suppression
     let r4 = mail_bounce::classify_bounce("5.7.1");
     assert(r4.ok && r4.category == 2 && !r4.suppress_recipient);
+    // diagnostic coverage
+    assert(mail_bounce::bounce_diagnostic(0) == "ok");
+    assert(mail_bounce::bounce_diagnostic(1) == "invalid_rfc3463_status_code");
+    assert(mail_bounce::bounce_diagnostic(99) == "unknown_bounce_error");
+    assert(mail_bounce::bounce_diagnostic(-1) == "unknown_bounce_error");
     print("E2E OK");
 }
