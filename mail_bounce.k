@@ -11,13 +11,13 @@ struct BounceClass {
     suppress_recipient: bool = false,
 }
 
-fn bounce_diagnostic(rc: i64) -> const u8[:] {
+inline fn bounce_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_rfc3463_status_code"; }
     return "unknown_bounce_error";
 }
 
-fn classify_bounce(status_code: const u8[:]) -> BounceClass {
+inline fn classify_bounce(status_code: const u8[:]) -> BounceClass {
     var cls: i64 = 0; var subj: i64 = 0; var det: i64 = 0;
     if !mail_bounce_core::parse_dsn(status_code, cls, subj, det) {
         return BounceClass { ok: false, rc: 1, .. };

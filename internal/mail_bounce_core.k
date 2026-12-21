@@ -1,7 +1,7 @@
 namespace mail_bounce_core;
 import std;
 
-fn parse_u(s: const u8[:]) -> i64 {
+inline fn parse_u(s: const u8[:]) -> i64 {
     if s.len == 0 || s.len > 3 { return -1; }
     var v: i64 = 0;
     for i in s.len {
@@ -12,7 +12,7 @@ fn parse_u(s: const u8[:]) -> i64 {
     return v;
 }
 
-fn parse_dsn(code: const u8[:], cls: i64&, subj: i64&, det: i64&) -> bool {
+inline fn parse_dsn(code: const u8[:], cls: i64&, subj: i64&, det: i64&) -> bool {
     var d1: i64 = -1; var d2: i64 = -1;
     for i in code.len {
         if code[i] == 46 {
